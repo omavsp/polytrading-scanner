@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+{% block title %}City Config{% endblock %}
+{% block content %}
+<h2>City Configuration</h2>
+<table>
+    <thead>
+        <tr>
+            <th>City</th>
+            <th>ICAO</th>
+            <th>Resolution URL</th>
+            <th>Resolution Unit</th>
+            <th>Bracket Unit</th>
+            <th>Last METAR</th>
+            <th>Active</th>
+            <th>Action</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for city in cities %}
+        <tr>
+            <form action="/config/{{ city.name }}" method="post">
+                <td>{{ city.name }}</td>
+                <td>{{ city.icao }}</td>
+                <td>
+                    <input type="text" name="resolution_source_url"
+                           value="{{ city.resolution_source_url }}" size="40">
+                </td>
+                <td>{{ city.resolution_unit }}</td>
+                <td>{{ city.bracket_unit }}</td>
+                <td>
+                    {% if city.last_temp_c is not none %}
+                    {{ "%.1f"|format(city.last_temp_f) }}°F / {{ "%.1f"|format(city.last_temp_c) }}°C
+                    {% else %}
+                    —
+                    {% endif %}
+                </td>
+                <td>
+                    <input type="checkbox" name="active" {% if city.active %}checked{% endif %}>
+                </td>
+                <td>
+                    <button type="submit" class="btn-save">Save</button>
+                </td>
+            </form>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% endblock %}

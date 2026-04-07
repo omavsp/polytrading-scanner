@@ -1,0 +1,195 @@
+{\rtf1\ansi\ansicpg1252\cocoartf2822
+\cocoatextscaling0\cocoaplatform0{\fonttbl\f0\fswiss\fcharset0 Helvetica;}
+{\colortbl;\red255\green255\blue255;}
+{\*\expandedcolortbl;;}
+\paperw11900\paperh16840\margl1440\margr1440\vieww21240\viewh14020\viewkind0
+\pard\tx720\tx1440\tx2160\tx2880\tx3600\tx4320\tx5040\tx5760\tx6480\tx7200\tx7920\tx8640\pardirnatural\partightenfactor0
+
+\f0\fs24 \cf0 # Polymarket Weather Edge Scanner\
+\
+## What this is\
+A trading signal system that compares live METAR airport sensor data against\
+Polymarket temperature market prices to find mispricings. When the sensor\
+already knows the answer but the market hasn't priced it in, that gap is the trade.\
+\
+## Status\
+Paper trading mode only. Do not touch execution mode unless explicitly told.\
+\
+---\
+\
+## Critical domain knowledge\
+\
+### How markets resolve\
+- Source: NOAA timeseries (weather.gov/wrh/timeseries?site=ICAO) for most cities,\
+  Weather Underground for some (e.g. London resolves via EGLC on Weather Underground)\
+- Same physical airport sensors as METAR, different interface\
+- Always check cities.json for the exact resolution URL per city\
+- Resolution is in WHOLE DEGREES CELSIUS regardless of whether brackets show Fahrenheit\
+\
+### The Celsius rounding rule (never skip this)\
+Before flagging any trade, convert bracket boundaries to Celsius.\
+If METAR temp in Celsius is within 1.0C of any bracket boundary: set EDGE_RISK=true,\
+exclude from actionable signals, but still log for analytics.\
+A reading of 20.4C and 20.6C both round to 20C - the boundary kills the edge.\
+\
+### The edge logic\
+METAR updates every 30-60 min from real sensors.\
+Polymarket crowd prices from public forecasts (AccuWeather, Weather.com) which lag.\
+Edge score = (0.85 - yes_price) / 0.85 * 100\
+Only flag when: edge > 8% AND EDGE_RISK = false AND STATION_CONFLICT = false\
+\
+---\
+\
+## Project structure\
+\
+    scanner.py         - pulls METAR + Polymarket every 30 min, writes to DB\
+    resolver.py        - checks outcomes of past paper trades every 2 hours\
+    app.py             - FastAPI dashboard on port 8000\
+    cities.json        - per-city config: ICAO, resolution URL, bracket unit\
+    opportunities.db   - SQLite - never delete this\
+    scanner.log        - all scanner run logs\
+    Makefile           - commands\
+    .env               - secrets - never commit\
+    .env.example       - template\
+    requirements.txt   - dependencies\
+\
+---\
+\
+## cities.json structure\
+Each entry:\
+- city_name: must match Polymarket event title exactly\
+- icao_code: for METAR pull\
+- resolution_unit: always "C"\
+- resolution_source_url: from that city's market rules page - fetch before hardcoding\
+- bracket_unit: "F" for US cities, "C" for international\
+\
+Seeded city to ICAO mappings:\
+Dallas=KDAL, Chicago=KORD, Seattle=KSEA, Denver=KDEN, San Francisco=KSFO,\
+Los Angeles=KLAX, London=EGLL, Paris=LFPG, Tel Aviv=LLBG, Tokyo=RJTT,\
+Seoul=RKSI, Singapore=WSSS, Hong Kong=VHHH, Buenos Aires=SAEZ,\
+Jakarta=WIII, Mexico City=MMMX, Chengdu=ZUUU\
+\
+Before hardcoding any resolution URL: fetch the rules section of an active\
+Polymarket market for that city and extract the exact URL from the rules text.\
+\
+---\
+\
+## Data sources\
+- METAR: https://aviationweather.gov/api/data/metar?ids=\{stations\}&format=json\
+- Polymarket: https://gamma-api.polymarket.com/events?tag_slug=weather&limit=100&active=true&order=liquidity&ascending=false\
+\
+---\
+\
+## Database schema\
+\
+### opportunities\
+    id, timestamp, city, icao, metar_temp_c, metar_temp_f, bracket_label,\
+    bracket_min, bracket_max, yes_price, edge_score, market_id, condition_id,\
+    status (active/paper_traded/expired), edge_risk (bool), station_conflict (bool)\
+\
+### paper_trades\
+    id, opportunity_id, entry_time, city, bracket_label, entry_price,\
+    stake_usdc, outcome (pending/won/lost/void), payout, pnl,\
+    resolution_temp_c, resolved_at\
+\
+---\
+\
+## Dashboard - four tabs (FastAPI + Jinja2, port 8000)\
+\
+### Tab 1: LIVE SIGNALS\
+- Table sorted by edge score descending\
+- Columns: City | METAR Temp | Bracket | Market Price | Edge % | Liquidity | Expires | Action\
+- Green >15%, yellow 8-15%, grey <8%\
+- EDGE_RISK rows shown in amber with warning icon, excluded from action\
+- "Paper Trade $100" button per eligible row\
+- Auto-refresh every 5 minutes\
+- Last scanner run timestamp top right\
+- Kill switch button in header (sets EXECUTION_PAUSED=true instantly)\
+\
+### Tab 2: PAPER LEDGER\
+- All paper trades: entry time, city, bracket, entry price, outcome, P&L\
+- $100 stake per trade assumed throughout paper phase\
+- Auto-resolves by checking Polymarket resolved market prices\
+- If Polymarket resolution and NOAA data disagree by >1C: flag for manual review,\
+  do not auto-resolve\
+- Running totals: total trades | win rate | total P&L | ROI %\
+- Filter by city, by date range\
+\
+### Tab 3: ANALYTICS\
+- Win rate by city (horizontal bar chart, Chart.js)\
+- Win rate by edge score bucket: <10%, 10-15%, >15% (validates the edge)\
+- Win rate by hour of day trade was placed\
+- Edge score at entry vs actual outcome scatter plot\
+- EDGE_RISK exclusions tracked separately: would they have won or lost?\
+  This validates whether the 1C boundary rule is protecting us or costing us\
+\
+### Tab 4: CITY CONFIG\
+- Table of all cities: ICAO, resolution URL, last METAR reading, active toggle\
+- Edit resolution URL per city inline\
+- Toggle cities on/off for scanning without touching code\
+\
+---\
+\
+## Execution mode\
+Controlled by PAPER_MODE in .env - always true during testing.\
+\
+When eventually set to false:\
+- Polymarket CLOB API with POLY_PRIVATE_KEY and POLY_API_KEY from .env\
+- Limit orders at current ask price for YES shares\
+- Hard caps: max $500 per trade, max $2000 total open positions\
+- 2-minute delay between signal and order (manual override window)\
+- Log every order attempt in full before submitting\
+- Kill switch on dashboard header halts all pending orders immediately\
+- Never change PAPER_MODE without being explicitly instructed\
+\
+---\
+\
+## Commands\
+\
+    make scanner      - run scanner once\
+    make dashboard    - start dashboard on port 8000\
+    make resolver     - run resolver once\
+    make all          - run scanner + dashboard as background processes\
+\
+---\
+\
+## Build order - follow exactly\
+1. Build cities.json and scanner.py\
+2. Run scanner once, show raw output before building anything else\
+3. Verify output is correct\
+4. Build resolver.py\
+5. Build app.py\
+6. Test full paper trade flow end to end\
+7. Do not touch execution mode until paper trading shows consistent edge\
+\
+---\
+\
+## Deployment\
+\
+### Scanner - deploy to Railway immediately after local testing passes\
+- Scanner runs as a Railway cron worker (not a web service)\
+- railway.toml:\
+    [deploy]\
+    startCommand = "python scanner.py"\
+- SQLite persistence: mount Railway volume at /data, set DB_PATH=/data/opportunities.db\
+- Env vars in Railway dashboard: PAPER_MODE=true (never change without instruction)\
+- Dashboard stays local during paper trading phase\
+\
+### Dashboard - deploy to Railway only when going live\
+- Separate Railway web service\
+- Procfile: web=uvicorn app:app --host 0.0.0.0 --port $PORT\
+- At this point also migrate SQLite to Railway Postgres\
+- Do not deploy dashboard until explicitly told\
+\
+### Since chiefAI is already on Railway, you know the deployment flow\
+\
+---\
+\
+## Hard rules\
+- Never delete or truncate opportunities.db\
+- Never set PAPER_MODE=false without being told\
+- Never place real orders during paper phase\
+- Always show raw scanner output before building any UI\
+- When resolution logic is ambiguous, fetch the actual market rules page\
+- Keep scanner.py and app.py as separate processes, never combine them\
+- SQLite only during paper phase, no external databases}

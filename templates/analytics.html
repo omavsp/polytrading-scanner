@@ -1,0 +1,112 @@
+{% extends "base.html" %}
+{% block title %}Analytics{% endblock %}
+{% block content %}
+<h2>Analytics</h2>
+
+{% if not has_data %}
+<p class="empty">No resolved trades yet. Analytics will appear after trades are resolved.</p>
+{% else %}
+<div class="chart-grid">
+    <div class="chart-box">
+        <h3>Win Rate by City</h3>
+        <canvas id="cityChart"></canvas>
+    </div>
+    <div class="chart-box">
+        <h3>Win Rate by Edge Bucket</h3>
+        <canvas id="edgeChart"></canvas>
+    </div>
+    <div class="chart-box">
+        <h3>Win Rate by Hour</h3>
+        <canvas id="hourChart"></canvas>
+    </div>
+    <div class="chart-box">
+        <h3>Edge Score vs Outcome</h3>
+        <canvas id="scatterChart"></canvas>
+    </div>
+</div>
+
+<h3>EDGE_RISK Exclusion Analysis</h3>
+<p>Would excluded trades have won or lost? This validates the 1°C boundary rule.</p>
+<table>
+    <thead>
+        <tr>
+            <th>Metric</th>
+            <th>Value</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr><td>Total EDGE_RISK exclusions</td><td>{{ edge_risk_stats.total }}</td></tr>
+        <tr><td>Would have won</td><td>{{ edge_risk_stats.would_won }}</td></tr>
+        <tr><td>Would have lost</td><td>{{ edge_risk_stats.would_lost }}</td></tr>
+        <tr><td>Exclusion saved us</td><td>{{ "%.1f"|format(edge_risk_stats.save_rate) }}%</td></tr>
+    </tbody>
+</table>
+
+<script>
+const cityData = {{ city_data | tojson }};
+new Chart(document.getElementById('cityChart'), {
+    type: 'bar',
+    data: {
+        labels: cityData.labels,
+        datasets: [{
+            label: 'Win Rate %',
+            data: cityData.values,
+            backgroundColor: '#4CAF50'
+        }]
+    },
+    options: { indexAxis: 'y', scales: { x: { max: 100 } } }
+});
+
+const edgeData = {{ edge_data | tojson }};
+new Chart(document.getElementById('edgeChart'), {
+    type: 'bar',
+    data: {
+        labels: edgeData.labels,
+        datasets: [{
+            label: 'Win Rate %',
+            data: edgeData.values,
+            backgroundColor: ['#FFC107', '#FF9800', '#4CAF50']
+        }]
+    },
+    options: { scales: { y: { max: 100 } } }
+});
+
+const hourData = {{ hour_data | tojson }};
+new Chart(document.getElementById('hourChart'), {
+    type: 'line',
+    data: {
+        labels: hourData.labels,
+        datasets: [{
+            label: 'Win Rate %',
+            data: hourData.values,
+            borderColor: '#2196F3',
+            fill: false
+        }]
+    },
+    options: { scales: { y: { max: 100 } } }
+});
+
+const scatterData = {{ scatter_data | tojson }};
+new Chart(document.getElementById('scatterChart'), {
+    type: 'scatter',
+    data: {
+        datasets: [{
+            label: 'Won',
+            data: scatterData.won,
+            backgroundColor: '#4CAF50'
+        }, {
+            label: 'Lost',
+            data: scatterData.lost,
+            backgroundColor: '#F44336'
+        }]
+    },
+    options: {
+        scales: {
+            x: { title: { display: true, text: 'Edge Score %' } },
+            y: { title: { display: true, text: 'Outcome (1=Won, 0=Lost)' }, min: -0.1, max: 1.1 }
+        }
+    }
+});
+</script>
+{% endif %}
+{% endblock %}

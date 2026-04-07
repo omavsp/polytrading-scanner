@@ -1,0 +1,76 @@
+{% extends "base.html" %}
+{% block title %}Paper Ledger{% endblock %}
+{% block content %}
+<h2>Paper Ledger</h2>
+
+<div class="summary-bar">
+    <div class="stat">
+        <span class="label">Total Trades</span>
+        <span class="value">{{ stats.total }}</span>
+    </div>
+    <div class="stat">
+        <span class="label">Win Rate</span>
+        <span class="value">{{ "%.1f"|format(stats.win_rate) }}%</span>
+    </div>
+    <div class="stat">
+        <span class="label">Total P&L</span>
+        <span class="value {% if stats.total_pnl >= 0 %}positive{% else %}negative{% endif %}">
+            ${{ "%.2f"|format(stats.total_pnl) }}
+        </span>
+    </div>
+    <div class="stat">
+        <span class="label">ROI</span>
+        <span class="value {% if stats.roi >= 0 %}positive{% else %}negative{% endif %}">
+            {{ "%.1f"|format(stats.roi) }}%
+        </span>
+    </div>
+</div>
+
+<form class="filters" method="get" action="/ledger">
+    <select name="city">
+        <option value="">All Cities</option>
+        {% for c in cities %}
+        <option value="{{ c }}" {% if c == filter_city %}selected{% endif %}>{{ c }}</option>
+        {% endfor %}
+    </select>
+    <input type="date" name="date_from" value="{{ filter_date_from or '' }}" placeholder="From">
+    <input type="date" name="date_to" value="{{ filter_date_to or '' }}" placeholder="To">
+    <button type="submit">Filter</button>
+</form>
+
+<table>
+    <thead>
+        <tr>
+            <th>Entry Time</th>
+            <th>City</th>
+            <th>Bracket</th>
+            <th>Entry Price</th>
+            <th>Stake</th>
+            <th>Outcome</th>
+            <th>Payout</th>
+            <th>P&L</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for trade in trades %}
+        <tr>
+            <td>{{ trade.entry_time }}</td>
+            <td>{{ trade.city }}</td>
+            <td>{{ trade.bracket_label }}</td>
+            <td>${{ "%.2f"|format(trade.entry_price) }}</td>
+            <td>${{ "%.0f"|format(trade.stake_usdc) }}</td>
+            <td>
+                <span class="badge badge-{{ trade.outcome }}">{{ trade.outcome }}</span>
+            </td>
+            <td>{{ "$%.2f"|format(trade.payout) if trade.payout is not none else "—" }}</td>
+            <td class="{% if trade.pnl is not none and trade.pnl >= 0 %}positive{% elif trade.pnl is not none %}negative{% endif %}">
+                {{ "$%.2f"|format(trade.pnl) if trade.pnl is not none else "—" }}
+            </td>
+        </tr>
+        {% endfor %}
+        {% if not trades %}
+        <tr><td colspan="8" class="empty">No paper trades yet. Place trades from the Live Signals tab.</td></tr>
+        {% endif %}
+    </tbody>
+</table>
+{% endblock %}

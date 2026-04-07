@@ -1,0 +1,329 @@
+2026-04-07 10:15:27,388 INFO ============================================================
+2026-04-07 10:15:27,388 INFO Starting scan at 2026-04-07T10:15:27.388945
+2026-04-07 10:15:30,604 INFO METAR data received for 17 stations
+2026-04-07 10:15:30,604 INFO   KORD: 0.0°C (32.0°F)
+2026-04-07 10:15:30,605 INFO   LFPG: 10.0°C (50.0°F)
+2026-04-07 10:15:30,605 INFO   WSSS: 26.0°C (78.8°F)
+2026-04-07 10:15:30,605 INFO   RJTT: 19.0°C (66.2°F)
+2026-04-07 10:15:30,605 INFO   VHHH: 28.0°C (82.4°F)
+2026-04-07 10:15:30,605 INFO   SAEZ: 19.0°C (66.2°F)
+2026-04-07 10:15:30,605 INFO   ZUUU: 21.0°C (69.8°F)
+2026-04-07 10:15:30,605 INFO   RKSI: 10.0°C (50.0°F)
+2026-04-07 10:15:30,605 INFO   WIII: 33.0°C (91.4°F)
+2026-04-07 10:15:30,605 INFO   KSFO: 12.2°C (54.0°F)
+2026-04-07 10:15:30,606 INFO   KDAL: 13.9°C (57.0°F)
+2026-04-07 10:15:30,606 INFO   KDEN: 1.7°C (35.1°F)
+2026-04-07 10:15:30,606 INFO   KSEA: 10.6°C (51.1°F)
+2026-04-07 10:15:30,606 INFO   KLAX: 16.1°C (61.0°F)
+2026-04-07 10:15:30,606 INFO   EGLL: 9.0°C (48.2°F)
+2026-04-07 10:15:30,606 INFO   LLBG: 15.0°C (59.0°F)
+2026-04-07 10:15:30,606 INFO   MMMX: 14.0°C (57.2°F)
+2026-04-07 10:15:31,364 INFO Polymarket returned 100 weather events
+2026-04-07 10:15:31,437 INFO ------------------------------------------------------------
+2026-04-07 10:15:31,437 INFO SCAN RESULTS: 38 opportunities found, 13 actionable
+2026-04-07 10:15:31,437 INFO ------------------------------------------------------------
+2026-04-07 10:15:31,438 INFO City                METAR Bracket           Price  Edge% Flags       
+2026-04-07 10:15:31,438 INFO ---------------------------------------------------------------------
+2026-04-07 10:15:31,438 INFO Seoul            50°F/10°C 10°C             $0.00   99.9%  EDGE_RISK
+2026-04-07 10:15:31,438 INFO Chengdu          70°F/21°C 21°C             $0.00   99.9%  EDGE_RISK
+2026-04-07 10:15:31,438 INFO Denver           35°F/2°C 37°F or below    $0.00   99.9%  OK
+2026-04-07 10:15:31,438 INFO Mexico City      57°F/14°C 16°C or below    $0.00   99.9%  OK
+2026-04-07 10:15:31,438 INFO Chicago          32°F/0°C 33°F or below    $0.00   99.9%  EDGE_RISK
+2026-04-07 10:15:31,438 INFO Hong Kong        82°F/28°C 28°C             $0.00   99.9%  EDGE_RISK
+2026-04-07 10:15:31,438 INFO Hong Kong        82°F/28°C 28°C or higher   $0.00   99.9%  EDGE_RISK
+2026-04-07 10:15:31,438 INFO Hong Kong        82°F/28°C 28°C             $0.00   99.9%  EDGE_RISK
+2026-04-07 10:15:31,438 INFO Denver           35°F/2°C 43°F or below    $0.00   99.9%  OK
+2026-04-07 10:15:31,438 INFO Hong Kong        82°F/28°C 28°C             $0.00   99.9%  EDGE_RISK
+2026-04-07 10:15:31,438 INFO Singapore        79°F/26°C 26°C             $0.00   99.9%  EDGE_RISK
+2026-04-07 10:15:31,438 INFO Los Angeles      61°F/16°C 60-61°F          $0.00   99.8%  EDGE_RISK
+2026-04-07 10:15:31,438 INFO London           48°F/9°C 14°C or below    $0.00   99.8%  OK
+2026-04-07 10:15:31,438 INFO Paris            50°F/10°C 18°C or below    $0.00   99.8%  OK
+2026-04-07 10:15:31,438 INFO Singapore        79°F/26°C 26°C             $0.00   99.8%  EDGE_RISK
+2026-04-07 10:15:31,438 INFO Chicago          32°F/0°C 32-33°F          $0.00   99.8%  EDGE_RISK
+2026-04-07 10:15:31,438 INFO San Francisco    54°F/12°C 55°F or below    $0.00   99.8%  EDGE_RISK
+2026-04-07 10:15:31,438 INFO Dallas           57°F/14°C 69°F or below    $0.00   99.7%  OK
+2026-04-07 10:15:31,438 INFO Los Angeles      61°F/16°C 60-61°F          $0.00   99.7%  EDGE_RISK
+2026-04-07 10:15:31,438 INFO Hong Kong        82°F/28°C 28°C             $0.00   99.7%  EDGE_RISK
+2026-04-07 10:15:31,438 INFO Paris            50°F/10°C 13°C or below    $0.00   99.6%  OK
+2026-04-07 10:15:31,438 INFO Los Angeles      61°F/16°C 36°C or higher   $0.01   99.3%  OK
+2026-04-07 10:15:31,438 INFO Denver           35°F/2°C 43°F or below    $0.01   99.3%  OK
+2026-04-07 10:15:31,438 INFO Chicago          32°F/0°C 32-33°F          $0.01   99.1%  EDGE_RISK
+2026-04-07 10:15:31,438 INFO Tel Aviv         59°F/15°C 15°C             $0.01   99.0%  EDGE_RISK
+2026-04-07 10:15:31,438 INFO Los Angeles      61°F/16°C 60-61°F          $0.01   98.9%  EDGE_RISK
+2026-04-07 10:15:31,438 INFO Los Angeles      61°F/16°C 28°C or higher   $0.02   97.3%  OK
+2026-04-07 10:15:31,438 INFO Buenos Aires     66°F/19°C 19°C             $0.04   94.8%  EDGE_RISK
+2026-04-07 10:15:31,438 INFO London           48°F/9°C 16°C or below    $0.05   94.2%  OK
+2026-04-07 10:15:31,438 INFO London           48°F/9°C 15°C or below    $0.06   93.5%  OK
+2026-04-07 10:15:31,438 INFO Jakarta          91°F/33°C 33°C             $0.07   91.8%  EDGE_RISK
+2026-04-07 10:15:31,438 INFO Seoul            50°F/10°C 10°C             $0.07   91.7%  EDGE_RISK
+2026-04-07 10:15:31,438 INFO Buenos Aires     66°F/19°C 19°C             $0.10   88.2%  EDGE_RISK
+2026-04-07 10:15:31,438 INFO Chengdu          70°F/21°C 21°C             $0.10   87.7%  EDGE_RISK
+2026-04-07 10:15:31,438 INFO Tokyo            66°F/19°C 19°C             $0.15   81.8%  EDGE_RISK
+2026-04-07 10:15:31,438 INFO Hong Kong        82°F/28°C 28°C             $0.35   58.8%  EDGE_RISK
+2026-04-07 10:15:31,438 INFO Los Angeles      61°F/16°C 24°C or higher   $0.39   54.1%  OK
+2026-04-07 10:15:31,438 INFO London           48°F/9°C 16°C or below    $0.85    0.0%  LOW_EDGE
+2026-04-07 10:15:31,438 INFO ============================================================
+2026-04-07 10:16:17,541 INFO ============================================================
+2026-04-07 10:16:17,542 INFO Starting scan at 2026-04-07T10:16:17.542098
+2026-04-07 10:16:17,842 INFO METAR data received for 17 stations
+2026-04-07 10:16:17,842 INFO   KORD: 0.0°C (32.0°F)
+2026-04-07 10:16:17,842 INFO   LFPG: 10.0°C (50.0°F)
+2026-04-07 10:16:17,842 INFO   WSSS: 26.0°C (78.8°F)
+2026-04-07 10:16:17,842 INFO   RJTT: 19.0°C (66.2°F)
+2026-04-07 10:16:17,842 INFO   VHHH: 28.0°C (82.4°F)
+2026-04-07 10:16:17,843 INFO   SAEZ: 19.0°C (66.2°F)
+2026-04-07 10:16:17,843 INFO   ZUUU: 21.0°C (69.8°F)
+2026-04-07 10:16:17,843 INFO   RKSI: 10.0°C (50.0°F)
+2026-04-07 10:16:17,843 INFO   WIII: 33.0°C (91.4°F)
+2026-04-07 10:16:17,843 INFO   KSFO: 12.2°C (54.0°F)
+2026-04-07 10:16:17,843 INFO   KDAL: 13.9°C (57.0°F)
+2026-04-07 10:16:17,843 INFO   KDEN: 1.7°C (35.1°F)
+2026-04-07 10:16:17,843 INFO   KSEA: 10.6°C (51.1°F)
+2026-04-07 10:16:17,843 INFO   KLAX: 16.1°C (61.0°F)
+2026-04-07 10:16:17,843 INFO   EGLL: 9.0°C (48.2°F)
+2026-04-07 10:16:17,843 INFO   LLBG: 15.0°C (59.0°F)
+2026-04-07 10:16:17,843 INFO   MMMX: 14.0°C (57.2°F)
+2026-04-07 10:16:18,100 INFO Polymarket returned 100 weather events
+2026-04-07 10:16:18,167 INFO ------------------------------------------------------------
+2026-04-07 10:16:18,167 INFO SCAN RESULTS: 36 opportunities found, 11 actionable
+2026-04-07 10:16:18,167 INFO ------------------------------------------------------------
+2026-04-07 10:16:18,167 INFO City                METAR Bracket           Price  Edge% Flags       
+2026-04-07 10:16:18,167 INFO ---------------------------------------------------------------------
+2026-04-07 10:16:18,167 INFO Seoul            50°F/10°C 10°C             $0.00   99.9%  EDGE_RISK
+2026-04-07 10:16:18,167 INFO Chengdu          70°F/21°C 21°C             $0.00   99.9%  EDGE_RISK
+2026-04-07 10:16:18,167 INFO Denver           35°F/2°C 37°F or below    $0.00   99.9%  OK
+2026-04-07 10:16:18,167 INFO Mexico City      57°F/14°C 16°C or below    $0.00   99.9%  OK
+2026-04-07 10:16:18,167 INFO Chicago          32°F/0°C 33°F or below    $0.00   99.9%  EDGE_RISK
+2026-04-07 10:16:18,167 INFO Hong Kong        82°F/28°C 28°C             $0.00   99.9%  EDGE_RISK
+2026-04-07 10:16:18,167 INFO Hong Kong        82°F/28°C 28°C or higher   $0.00   99.9%  EDGE_RISK
+2026-04-07 10:16:18,167 INFO Hong Kong        82°F/28°C 28°C             $0.00   99.9%  EDGE_RISK
+2026-04-07 10:16:18,167 INFO Denver           35°F/2°C 43°F or below    $0.00   99.9%  OK
+2026-04-07 10:16:18,167 INFO Hong Kong        82°F/28°C 28°C             $0.00   99.9%  EDGE_RISK
+2026-04-07 10:16:18,167 INFO Singapore        79°F/26°C 26°C             $0.00   99.9%  EDGE_RISK
+2026-04-07 10:16:18,168 INFO Los Angeles      61°F/16°C 60-61°F          $0.00   99.8%  EDGE_RISK
+2026-04-07 10:16:18,168 INFO London           48°F/9°C 14°C or below    $0.00   99.8%  OK
+2026-04-07 10:16:18,168 INFO Paris            50°F/10°C 18°C or below    $0.00   99.8%  OK
+2026-04-07 10:16:18,168 INFO Singapore        79°F/26°C 26°C             $0.00   99.8%  EDGE_RISK
+2026-04-07 10:16:18,168 INFO Chicago          32°F/0°C 32-33°F          $0.00   99.8%  EDGE_RISK
+2026-04-07 10:16:18,168 INFO San Francisco    54°F/12°C 55°F or below    $0.00   99.8%  EDGE_RISK
+2026-04-07 10:16:18,168 INFO Dallas           57°F/14°C 69°F or below    $0.00   99.7%  OK
+2026-04-07 10:16:18,168 INFO Los Angeles      61°F/16°C 60-61°F          $0.00   99.7%  EDGE_RISK
+2026-04-07 10:16:18,168 INFO Los Angeles      61°F/16°C 18°C or below    $0.00   99.7%  OK
+2026-04-07 10:16:18,168 INFO Hong Kong        82°F/28°C 28°C             $0.00   99.7%  EDGE_RISK
+2026-04-07 10:16:18,168 INFO Paris            50°F/10°C 13°C or below    $0.00   99.6%  OK
+2026-04-07 10:16:18,168 INFO Denver           35°F/2°C 43°F or below    $0.01   99.3%  OK
+2026-04-07 10:16:18,168 INFO Chicago          32°F/0°C 32-33°F          $0.01   99.1%  EDGE_RISK
+2026-04-07 10:16:18,168 INFO Tel Aviv         59°F/15°C 15°C             $0.01   99.0%  EDGE_RISK
+2026-04-07 10:16:18,168 INFO Los Angeles      61°F/16°C 60-61°F          $0.01   98.9%  EDGE_RISK
+2026-04-07 10:16:18,168 INFO Buenos Aires     66°F/19°C 19°C             $0.04   94.8%  EDGE_RISK
+2026-04-07 10:16:18,168 INFO London           48°F/9°C 16°C or below    $0.05   94.2%  OK
+2026-04-07 10:16:18,168 INFO London           48°F/9°C 15°C or below    $0.06   93.5%  OK
+2026-04-07 10:16:18,168 INFO Jakarta          91°F/33°C 33°C             $0.07   91.8%  EDGE_RISK
+2026-04-07 10:16:18,168 INFO Seoul            50°F/10°C 10°C             $0.07   91.7%  EDGE_RISK
+2026-04-07 10:16:18,168 INFO Buenos Aires     66°F/19°C 19°C             $0.10   88.2%  EDGE_RISK
+2026-04-07 10:16:18,168 INFO Chengdu          70°F/21°C 21°C             $0.10   87.7%  EDGE_RISK
+2026-04-07 10:16:18,168 INFO Tokyo            66°F/19°C 19°C             $0.15   81.8%  EDGE_RISK
+2026-04-07 10:16:18,168 INFO Hong Kong        82°F/28°C 28°C             $0.35   58.8%  EDGE_RISK
+2026-04-07 10:16:18,168 INFO London           48°F/9°C 16°C or below    $0.85    0.0%  LOW_EDGE
+2026-04-07 10:16:18,168 INFO ============================================================
+2026-04-07 10:18:29,053 INFO ============================================================
+2026-04-07 10:18:29,053 INFO Starting scan at 2026-04-07T10:18:29.053827
+2026-04-07 10:18:30,225 INFO METAR data received for 16 stations
+2026-04-07 10:18:30,225 INFO   KORD: 0.0°C (32.0°F)
+2026-04-07 10:18:30,226 INFO   WSSS: 26.0°C (78.8°F)
+2026-04-07 10:18:30,226 INFO   WIHH: 25.0°C (77.0°F)
+2026-04-07 10:18:30,226 INFO   VHHH: 28.0°C (82.4°F)
+2026-04-07 10:18:30,226 INFO   SAEZ: 19.0°C (66.2°F)
+2026-04-07 10:18:30,226 INFO   RKSI: 10.0°C (50.0°F)
+2026-04-07 10:18:30,226 INFO   LFPG: 10.0°C (50.0°F)
+2026-04-07 10:18:30,226 INFO   ZUUU: 21.0°C (69.8°F)
+2026-04-07 10:18:30,226 INFO   RJTT: 19.0°C (66.2°F)
+2026-04-07 10:18:30,226 INFO   KSFO: 12.2°C (54.0°F)
+2026-04-07 10:18:30,226 INFO   KDAL: 13.9°C (57.0°F)
+2026-04-07 10:18:30,226 INFO   KSEA: 10.6°C (51.1°F)
+2026-04-07 10:18:30,226 INFO   KLAX: 16.1°C (61.0°F)
+2026-04-07 10:18:30,227 INFO   EGLC: 9.0°C (48.2°F)
+2026-04-07 10:18:30,227 INFO   LLBG: 15.0°C (59.0°F)
+2026-04-07 10:18:30,227 INFO   MMMX: 14.0°C (57.2°F)
+2026-04-07 10:18:30,423 INFO Polymarket returned 100 weather events
+2026-04-07 10:18:30,444 WARNING No METAR data for Denver (KBKF)
+2026-04-07 10:18:30,453 WARNING No METAR data for Denver (KBKF)
+2026-04-07 10:18:30,462 WARNING No METAR data for Denver (KBKF)
+2026-04-07 10:18:30,480 WARNING No METAR data for Denver (KBKF)
+2026-04-07 10:18:30,481 INFO ------------------------------------------------------------
+2026-04-07 10:18:30,481 INFO SCAN RESULTS: 33 opportunities found, 9 actionable
+2026-04-07 10:18:30,481 INFO ------------------------------------------------------------
+2026-04-07 10:18:30,481 INFO City                METAR Bracket           Price  Edge% Flags       
+2026-04-07 10:18:30,481 INFO ---------------------------------------------------------------------
+2026-04-07 10:18:30,481 INFO Seoul            50°F/10°C 10°C             $0.00   99.9%  EDGE_RISK
+2026-04-07 10:18:30,481 INFO Jakarta          77°F/25°C 27°C or below    $0.00   99.9%  OK
+2026-04-07 10:18:30,481 INFO Chengdu          70°F/21°C 21°C             $0.00   99.9%  EDGE_RISK
+2026-04-07 10:18:30,481 INFO Mexico City      57°F/14°C 16°C or below    $0.00   99.9%  OK
+2026-04-07 10:18:30,481 INFO Chicago          32°F/0°C 33°F or below    $0.00   99.9%  EDGE_RISK
+2026-04-07 10:18:30,481 INFO Hong Kong        82°F/28°C 28°C             $0.00   99.9%  EDGE_RISK
+2026-04-07 10:18:30,481 INFO Hong Kong        82°F/28°C 28°C or higher   $0.00   99.9%  EDGE_RISK
+2026-04-07 10:18:30,482 INFO Hong Kong        82°F/28°C 28°C             $0.00   99.9%  EDGE_RISK
+2026-04-07 10:18:30,482 INFO Hong Kong        82°F/28°C 28°C             $0.00   99.9%  EDGE_RISK
+2026-04-07 10:18:30,482 INFO Singapore        79°F/26°C 26°C             $0.00   99.9%  EDGE_RISK
+2026-04-07 10:18:30,482 INFO Los Angeles      61°F/16°C 60-61°F          $0.00   99.8%  EDGE_RISK
+2026-04-07 10:18:30,482 INFO London           48°F/9°C 14°C or below    $0.00   99.8%  OK
+2026-04-07 10:18:30,482 INFO Paris            50°F/10°C 18°C or below    $0.00   99.8%  OK
+2026-04-07 10:18:30,482 INFO Singapore        79°F/26°C 26°C             $0.00   99.8%  EDGE_RISK
+2026-04-07 10:18:30,482 INFO Chicago          32°F/0°C 32-33°F          $0.00   99.8%  EDGE_RISK
+2026-04-07 10:18:30,482 INFO San Francisco    54°F/12°C 55°F or below    $0.00   99.8%  EDGE_RISK
+2026-04-07 10:18:30,482 INFO Dallas           57°F/14°C 69°F or below    $0.00   99.7%  OK
+2026-04-07 10:18:30,482 INFO Los Angeles      61°F/16°C 60-61°F          $0.00   99.7%  EDGE_RISK
+2026-04-07 10:18:30,482 INFO Los Angeles      61°F/16°C 18°C or below    $0.00   99.7%  OK
+2026-04-07 10:18:30,482 INFO Hong Kong        82°F/28°C 28°C             $0.00   99.7%  EDGE_RISK
+2026-04-07 10:18:30,482 INFO Paris            50°F/10°C 13°C or below    $0.00   99.6%  OK
+2026-04-07 10:18:30,482 INFO Chicago          32°F/0°C 32-33°F          $0.01   99.1%  EDGE_RISK
+2026-04-07 10:18:30,482 INFO Tel Aviv         59°F/15°C 15°C             $0.01   99.0%  EDGE_RISK
+2026-04-07 10:18:30,482 INFO Los Angeles      61°F/16°C 60-61°F          $0.01   98.9%  EDGE_RISK
+2026-04-07 10:18:30,482 INFO Buenos Aires     66°F/19°C 19°C             $0.04   94.8%  EDGE_RISK
+2026-04-07 10:18:30,482 INFO London           48°F/9°C 16°C or below    $0.05   94.2%  OK
+2026-04-07 10:18:30,482 INFO London           48°F/9°C 15°C or below    $0.06   93.5%  OK
+2026-04-07 10:18:30,482 INFO Seoul            50°F/10°C 10°C             $0.07   91.7%  EDGE_RISK
+2026-04-07 10:18:30,482 INFO Buenos Aires     66°F/19°C 19°C             $0.10   88.2%  EDGE_RISK
+2026-04-07 10:18:30,482 INFO Chengdu          70°F/21°C 21°C             $0.10   87.7%  EDGE_RISK
+2026-04-07 10:18:30,482 INFO Tokyo            66°F/19°C 19°C             $0.15   81.8%  EDGE_RISK
+2026-04-07 10:18:30,482 INFO Hong Kong        82°F/28°C 28°C             $0.35   58.8%  EDGE_RISK
+2026-04-07 10:18:30,482 INFO London           48°F/9°C 16°C or below    $0.85    0.0%  LOW_EDGE
+2026-04-07 10:18:30,482 INFO ============================================================
+2026-04-07 10:19:41,183 INFO ============================================================
+2026-04-07 10:19:41,183 INFO Starting scan at 2026-04-07T10:19:41.183316
+2026-04-07 10:19:41,841 INFO METAR data received for 17 stations
+2026-04-07 10:19:41,841 INFO   KORD: 0.0°C (32.0°F)
+2026-04-07 10:19:41,841 INFO   LFPG: 10.0°C (50.0°F)
+2026-04-07 10:19:41,841 INFO   WSSS: 26.0°C (78.8°F)
+2026-04-07 10:19:41,841 INFO   WIHH: 25.0°C (77.0°F)
+2026-04-07 10:19:41,842 INFO   VHHH: 28.0°C (82.4°F)
+2026-04-07 10:19:41,842 INFO   SAEZ: 19.0°C (66.2°F)
+2026-04-07 10:19:41,842 INFO   RJTT: 19.0°C (66.2°F)
+2026-04-07 10:19:41,842 INFO   RKSI: 10.0°C (50.0°F)
+2026-04-07 10:19:41,842 INFO   ZUUU: 21.0°C (69.8°F)
+2026-04-07 10:19:41,842 INFO   KSFO: 12.2°C (54.0°F)
+2026-04-07 10:19:41,842 INFO   KDAL: 13.9°C (57.0°F)
+2026-04-07 10:19:41,842 INFO   KDEN: 1.7°C (35.1°F)
+2026-04-07 10:19:41,842 INFO   KSEA: 10.6°C (51.1°F)
+2026-04-07 10:19:41,842 INFO   KLAX: 16.1°C (61.0°F)
+2026-04-07 10:19:41,842 INFO   EGLC: 9.0°C (48.2°F)
+2026-04-07 10:19:41,842 INFO   LLBG: 15.0°C (59.0°F)
+2026-04-07 10:19:41,842 INFO   MMMX: 14.0°C (57.2°F)
+2026-04-07 10:19:42,042 INFO Polymarket returned 100 weather events
+2026-04-07 10:19:42,102 INFO ------------------------------------------------------------
+2026-04-07 10:19:42,102 INFO SCAN RESULTS: 36 opportunities found, 12 actionable
+2026-04-07 10:19:42,102 INFO ------------------------------------------------------------
+2026-04-07 10:19:42,102 INFO City                METAR Bracket           Price  Edge% Flags       
+2026-04-07 10:19:42,102 INFO ---------------------------------------------------------------------
+2026-04-07 10:19:42,102 INFO Seoul            50°F/10°C 10°C             $0.00   99.9%  EDGE_RISK
+2026-04-07 10:19:42,102 INFO Jakarta          77°F/25°C 27°C or below    $0.00   99.9%  OK
+2026-04-07 10:19:42,102 INFO Chengdu          70°F/21°C 21°C             $0.00   99.9%  EDGE_RISK
+2026-04-07 10:19:42,102 INFO Denver           35°F/2°C 37°F or below    $0.00   99.9%  OK
+2026-04-07 10:19:42,102 INFO Mexico City      57°F/14°C 16°C or below    $0.00   99.9%  OK
+2026-04-07 10:19:42,102 INFO Chicago          32°F/0°C 33°F or below    $0.00   99.9%  EDGE_RISK
+2026-04-07 10:19:42,102 INFO Hong Kong        82°F/28°C 28°C             $0.00   99.9%  EDGE_RISK
+2026-04-07 10:19:42,102 INFO Hong Kong        82°F/28°C 28°C or higher   $0.00   99.9%  EDGE_RISK
+2026-04-07 10:19:42,103 INFO Hong Kong        82°F/28°C 28°C             $0.00   99.9%  EDGE_RISK
+2026-04-07 10:19:42,103 INFO Denver           35°F/2°C 43°F or below    $0.00   99.9%  OK
+2026-04-07 10:19:42,103 INFO Hong Kong        82°F/28°C 28°C             $0.00   99.9%  EDGE_RISK
+2026-04-07 10:19:42,103 INFO Singapore        79°F/26°C 26°C             $0.00   99.9%  EDGE_RISK
+2026-04-07 10:19:42,103 INFO Los Angeles      61°F/16°C 60-61°F          $0.00   99.8%  EDGE_RISK
+2026-04-07 10:19:42,103 INFO London           48°F/9°C 14°C or below    $0.00   99.8%  OK
+2026-04-07 10:19:42,103 INFO Paris            50°F/10°C 18°C or below    $0.00   99.8%  OK
+2026-04-07 10:19:42,103 INFO Singapore        79°F/26°C 26°C             $0.00   99.8%  EDGE_RISK
+2026-04-07 10:19:42,103 INFO Chicago          32°F/0°C 32-33°F          $0.00   99.8%  EDGE_RISK
+2026-04-07 10:19:42,103 INFO San Francisco    54°F/12°C 55°F or below    $0.00   99.8%  EDGE_RISK
+2026-04-07 10:19:42,103 INFO Dallas           57°F/14°C 69°F or below    $0.00   99.7%  OK
+2026-04-07 10:19:42,103 INFO Los Angeles      61°F/16°C 60-61°F          $0.00   99.7%  EDGE_RISK
+2026-04-07 10:19:42,103 INFO Los Angeles      61°F/16°C 18°C or below    $0.00   99.7%  OK
+2026-04-07 10:19:42,103 INFO Hong Kong        82°F/28°C 28°C             $0.00   99.7%  EDGE_RISK
+2026-04-07 10:19:42,103 INFO Paris            50°F/10°C 13°C or below    $0.00   99.6%  OK
+2026-04-07 10:19:42,103 INFO Denver           35°F/2°C 43°F or below    $0.01   99.3%  OK
+2026-04-07 10:19:42,103 INFO Chicago          32°F/0°C 32-33°F          $0.01   99.1%  EDGE_RISK
+2026-04-07 10:19:42,103 INFO Tel Aviv         59°F/15°C 15°C             $0.01   99.0%  EDGE_RISK
+2026-04-07 10:19:42,103 INFO Los Angeles      61°F/16°C 60-61°F          $0.01   98.9%  EDGE_RISK
+2026-04-07 10:19:42,103 INFO Buenos Aires     66°F/19°C 19°C             $0.04   94.8%  EDGE_RISK
+2026-04-07 10:19:42,103 INFO London           48°F/9°C 16°C or below    $0.05   94.2%  OK
+2026-04-07 10:19:42,103 INFO London           48°F/9°C 15°C or below    $0.06   93.5%  OK
+2026-04-07 10:19:42,103 INFO Seoul            50°F/10°C 10°C             $0.07   91.7%  EDGE_RISK
+2026-04-07 10:19:42,103 INFO Buenos Aires     66°F/19°C 19°C             $0.10   88.2%  EDGE_RISK
+2026-04-07 10:19:42,103 INFO Chengdu          70°F/21°C 21°C             $0.10   87.7%  EDGE_RISK
+2026-04-07 10:19:42,103 INFO Tokyo            66°F/19°C 19°C             $0.15   81.8%  EDGE_RISK
+2026-04-07 10:19:42,103 INFO Hong Kong        82°F/28°C 28°C             $0.35   58.8%  EDGE_RISK
+2026-04-07 10:19:42,103 INFO London           48°F/9°C 16°C or below    $0.85    0.0%  LOW_EDGE
+2026-04-07 10:19:42,103 INFO ============================================================
+2026-04-07 10:19:42,171 INFO ============================================================
+2026-04-07 10:19:42,172 INFO Starting scan at 2026-04-07T10:19:42.172004
+2026-04-07 10:19:42,610 INFO METAR data received for 17 stations
+2026-04-07 10:19:42,611 INFO   KORD: 0.0°C (32.0°F)
+2026-04-07 10:19:42,611 INFO   LFPG: 10.0°C (50.0°F)
+2026-04-07 10:19:42,611 INFO   WSSS: 26.0°C (78.8°F)
+2026-04-07 10:19:42,611 INFO   WIHH: 25.0°C (77.0°F)
+2026-04-07 10:19:42,611 INFO   VHHH: 28.0°C (82.4°F)
+2026-04-07 10:19:42,611 INFO   SAEZ: 19.0°C (66.2°F)
+2026-04-07 10:19:42,611 INFO   RJTT: 19.0°C (66.2°F)
+2026-04-07 10:19:42,611 INFO   RKSI: 10.0°C (50.0°F)
+2026-04-07 10:19:42,611 INFO   ZUUU: 21.0°C (69.8°F)
+2026-04-07 10:19:42,611 INFO   KSFO: 12.2°C (54.0°F)
+2026-04-07 10:19:42,611 INFO   KDAL: 13.9°C (57.0°F)
+2026-04-07 10:19:42,611 INFO   KDEN: 1.7°C (35.1°F)
+2026-04-07 10:19:42,611 INFO   KSEA: 10.6°C (51.1°F)
+2026-04-07 10:19:42,611 INFO   KLAX: 16.1°C (61.0°F)
+2026-04-07 10:19:42,612 INFO   EGLC: 9.0°C (48.2°F)
+2026-04-07 10:19:42,612 INFO   LLBG: 15.0°C (59.0°F)
+2026-04-07 10:19:42,612 INFO   MMMX: 14.0°C (57.2°F)
+2026-04-07 10:19:42,813 INFO Polymarket returned 100 weather events
+2026-04-07 10:19:42,871 INFO ------------------------------------------------------------
+2026-04-07 10:19:42,871 INFO SCAN RESULTS: 36 opportunities found, 12 actionable
+2026-04-07 10:19:42,871 INFO ------------------------------------------------------------
+2026-04-07 10:19:42,871 INFO City                METAR Bracket           Price  Edge% Flags       
+2026-04-07 10:19:42,871 INFO ---------------------------------------------------------------------
+2026-04-07 10:19:42,871 INFO Seoul            50°F/10°C 10°C             $0.00   99.9%  EDGE_RISK
+2026-04-07 10:19:42,871 INFO Jakarta          77°F/25°C 27°C or below    $0.00   99.9%  OK
+2026-04-07 10:19:42,872 INFO Chengdu          70°F/21°C 21°C             $0.00   99.9%  EDGE_RISK
+2026-04-07 10:19:42,872 INFO Denver           35°F/2°C 37°F or below    $0.00   99.9%  OK
+2026-04-07 10:19:42,872 INFO Mexico City      57°F/14°C 16°C or below    $0.00   99.9%  OK
+2026-04-07 10:19:42,872 INFO Chicago          32°F/0°C 33°F or below    $0.00   99.9%  EDGE_RISK
+2026-04-07 10:19:42,872 INFO Hong Kong        82°F/28°C 28°C             $0.00   99.9%  EDGE_RISK
+2026-04-07 10:19:42,872 INFO Hong Kong        82°F/28°C 28°C or higher   $0.00   99.9%  EDGE_RISK
+2026-04-07 10:19:42,872 INFO Hong Kong        82°F/28°C 28°C             $0.00   99.9%  EDGE_RISK
+2026-04-07 10:19:42,872 INFO Denver           35°F/2°C 43°F or below    $0.00   99.9%  OK
+2026-04-07 10:19:42,872 INFO Hong Kong        82°F/28°C 28°C             $0.00   99.9%  EDGE_RISK
+2026-04-07 10:19:42,872 INFO Singapore        79°F/26°C 26°C             $0.00   99.9%  EDGE_RISK
+2026-04-07 10:19:42,872 INFO Los Angeles      61°F/16°C 60-61°F          $0.00   99.8%  EDGE_RISK
+2026-04-07 10:19:42,872 INFO London           48°F/9°C 14°C or below    $0.00   99.8%  OK
+2026-04-07 10:19:42,872 INFO Paris            50°F/10°C 18°C or below    $0.00   99.8%  OK
+2026-04-07 10:19:42,872 INFO Singapore        79°F/26°C 26°C             $0.00   99.8%  EDGE_RISK
+2026-04-07 10:19:42,872 INFO Chicago          32°F/0°C 32-33°F          $0.00   99.8%  EDGE_RISK
+2026-04-07 10:19:42,872 INFO San Francisco    54°F/12°C 55°F or below    $0.00   99.8%  EDGE_RISK
+2026-04-07 10:19:42,872 INFO Dallas           57°F/14°C 69°F or below    $0.00   99.7%  OK
+2026-04-07 10:19:42,872 INFO Los Angeles      61°F/16°C 60-61°F          $0.00   99.7%  EDGE_RISK
+2026-04-07 10:19:42,872 INFO Los Angeles      61°F/16°C 18°C or below    $0.00   99.7%  OK
+2026-04-07 10:19:42,872 INFO Hong Kong        82°F/28°C 28°C             $0.00   99.7%  EDGE_RISK
+2026-04-07 10:19:42,872 INFO Paris            50°F/10°C 13°C or below    $0.00   99.6%  OK
+2026-04-07 10:19:42,872 INFO Denver           35°F/2°C 43°F or below    $0.01   99.3%  OK
+2026-04-07 10:19:42,872 INFO Chicago          32°F/0°C 32-33°F          $0.01   99.1%  EDGE_RISK
+2026-04-07 10:19:42,872 INFO Tel Aviv         59°F/15°C 15°C             $0.01   99.0%  EDGE_RISK
+2026-04-07 10:19:42,872 INFO Los Angeles      61°F/16°C 60-61°F          $0.01   98.9%  EDGE_RISK
+2026-04-07 10:19:42,872 INFO Buenos Aires     66°F/19°C 19°C             $0.04   94.8%  EDGE_RISK
+2026-04-07 10:19:42,872 INFO London           48°F/9°C 16°C or below    $0.05   94.2%  OK
+2026-04-07 10:19:42,872 INFO London           48°F/9°C 15°C or below    $0.06   93.5%  OK
+2026-04-07 10:19:42,872 INFO Seoul            50°F/10°C 10°C             $0.07   91.7%  EDGE_RISK
+2026-04-07 10:19:42,872 INFO Buenos Aires     66°F/19°C 19°C             $0.10   88.2%  EDGE_RISK
+2026-04-07 10:19:42,872 INFO Chengdu          70°F/21°C 21°C             $0.10   87.7%  EDGE_RISK
+2026-04-07 10:19:42,872 INFO Tokyo            66°F/19°C 19°C             $0.15   81.8%  EDGE_RISK
+2026-04-07 10:19:42,872 INFO Hong Kong        82°F/28°C 28°C             $0.35   58.8%  EDGE_RISK
+2026-04-07 10:19:42,872 INFO London           48°F/9°C 16°C or below    $0.85    0.0%  LOW_EDGE
+2026-04-07 10:19:42,872 INFO ============================================================
+2026-04-07 10:21:16,324 INFO [resolver] ============================================================
+2026-04-07 10:21:16,324 INFO [resolver] Starting resolution check at 2026-04-07T10:21:16.324391
+2026-04-07 10:21:16,324 INFO [resolver] Found 0 pending trades to check
+2026-04-07 10:21:16,324 INFO [resolver] Resolved 0 of 0 pending trades
+2026-04-07 10:21:16,324 INFO [resolver] ============================================================
+2026-04-07 10:29:29,192 INFO [resolver] ============================================================
+2026-04-07 10:29:29,193 INFO [resolver] Starting resolution check at 2026-04-07T10:29:29.193749
+2026-04-07 10:29:29,194 INFO [resolver] Found 1 pending trades to check
+2026-04-07 10:29:30,493 WARNING [resolver] Could not parse high temp from Wunderground: https://www.wunderground.com/history/daily/us/co/aurora/KBKF/date/2026-4-7
+2026-04-07 10:29:30,494 INFO [resolver] Resolved trade 1 (Denver): lost, PnL: $-100.00
+2026-04-07 10:29:30,500 INFO [resolver] Resolved 1 of 1 pending trades
+2026-04-07 10:29:30,500 INFO [resolver] ============================================================

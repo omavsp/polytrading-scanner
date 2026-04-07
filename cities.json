@@ -1,0 +1,143 @@
+{
+  "Dallas": {
+    "icao": "KDAL",
+    "aliases": ["Dallas"],
+    "resolution_source_url": "https://www.wunderground.com/history/daily/us/tx/dallas/KDAL",
+    "resolution_unit": "F",
+    "bracket_unit": "F",
+    "active": true
+  },
+  "Chicago": {
+    "icao": "KORD",
+    "aliases": ["Chicago"],
+    "resolution_source_url": "https://www.wunderground.com/history/daily/us/il/chicago/KORD",
+    "resolution_unit": "F",
+    "bracket_unit": "F",
+    "active": true
+  },
+  "Seattle": {
+    "icao": "KSEA",
+    "aliases": ["Seattle"],
+    "resolution_source_url": "https://www.wunderground.com/history/daily/us/wa/seatac/KSEA",
+    "resolution_unit": "F",
+    "bracket_unit": "F",
+    "active": true
+  },
+  "Denver": {
+    "icao": "KDEN",
+    "aliases": ["Denver"],
+    "resolution_source_url": "https://www.wunderground.com/history/daily/us/co/aurora/KBKF",
+    "resolution_unit": "F",
+    "bracket_unit": "F",
+    "active": true,
+    "_note": "METAR from KDEN, but resolves at Buckley SFB (KBKF) ~25km away. KBKF has no METAR. Monitor for temp divergence."
+  },
+  "San Francisco": {
+    "icao": "KSFO",
+    "aliases": ["San Francisco", "SF"],
+    "resolution_source_url": "https://www.wunderground.com/history/daily/us/ca/san-francisco/KSFO",
+    "resolution_unit": "F",
+    "bracket_unit": "F",
+    "active": true
+  },
+  "Los Angeles": {
+    "icao": "KLAX",
+    "aliases": ["Los Angeles", "LA"],
+    "resolution_source_url": "https://www.wunderground.com/history/daily/us/ca/los-angeles/KLAX",
+    "resolution_unit": "F",
+    "bracket_unit": "F",
+    "active": true
+  },
+  "London": {
+    "icao": "EGLC",
+    "aliases": ["London"],
+    "resolution_source_url": "https://www.wunderground.com/history/daily/gb/london/EGLC",
+    "resolution_unit": "C",
+    "bracket_unit": "C",
+    "active": true,
+    "_note": "Resolves at London City Airport (EGLC), not Heathrow (EGLL)"
+  },
+  "Paris": {
+    "icao": "LFPG",
+    "aliases": ["Paris"],
+    "resolution_source_url": "https://www.wunderground.com/history/daily/fr/paris/LFPG",
+    "resolution_unit": "C",
+    "bracket_unit": "C",
+    "active": true
+  },
+  "Tel Aviv": {
+    "icao": "LLBG",
+    "aliases": ["Tel Aviv", "Tel-Aviv"],
+    "resolution_source_url": "https://www.weather.gov/wrh/timeseries?site=LLBG",
+    "resolution_unit": "C",
+    "bracket_unit": "C",
+    "active": true,
+    "_note": "Only city using NOAA timeseries instead of Wunderground"
+  },
+  "Tokyo": {
+    "icao": "RJTT",
+    "aliases": ["Tokyo"],
+    "resolution_source_url": "https://www.wunderground.com/history/daily/jp/tokyo/RJTT",
+    "resolution_unit": "C",
+    "bracket_unit": "C",
+    "active": true
+  },
+  "Seoul": {
+    "icao": "RKSI",
+    "aliases": ["Seoul"],
+    "resolution_source_url": "https://www.wunderground.com/history/daily/kr/incheon/RKSI",
+    "resolution_unit": "C",
+    "bracket_unit": "C",
+    "active": true
+  },
+  "Singapore": {
+    "icao": "WSSS",
+    "aliases": ["Singapore"],
+    "resolution_source_url": "https://www.wunderground.com/history/daily/sg/singapore/WSSS",
+    "resolution_unit": "C",
+    "bracket_unit": "C",
+    "active": true
+  },
+  "Hong Kong": {
+    "icao": "VHHH",
+    "aliases": ["Hong Kong"],
+    "resolution_source_url": "https://www.weather.gov.hk/en/cis/climat.htm",
+    "resolution_unit": "C",
+    "bracket_unit": "C",
+    "active": true,
+    "_note": "Uses HK Observatory, not Wunderground"
+  },
+  "Buenos Aires": {
+    "icao": "SAEZ",
+    "aliases": ["Buenos Aires"],
+    "resolution_source_url": "https://www.wunderground.com/history/daily/ar/ezeiza/SAEZ",
+    "resolution_unit": "C",
+    "bracket_unit": "C",
+    "active": true
+  },
+  "Jakarta": {
+    "icao": "WIHH",
+    "aliases": ["Jakarta"],
+    "resolution_source_url": "https://www.wunderground.com/history/daily/id/jakarta/WIHH",
+    "resolution_unit": "C",
+    "bracket_unit": "C",
+    "active": true,
+    "_note": "Resolves at Halim Perdanakusuma (WIHH), not Soekarno-Hatta (WIII)"
+  },
+  "Mexico City": {
+    "icao": "MMMX",
+    "aliases": ["Mexico City"],
+    "resolution_source_url": "https://www.wunderground.com/history/daily/mx/mexico-city/MMMX",
+    "resolution_unit": "C",
+    "bracket_unit": "C",
+    "active": true
+  },
+  "Chengdu": {
+    "icao": "ZUUU",
+    "aliases": ["Chengdu"],
+    "resolution_source_url": "https://www.wunderground.com/history/daily/cn/chengdu/ZUUU",
+    "resolution_unit": "C",
+    "bracket_unit": "C",
+    "active": true
+  }
+}

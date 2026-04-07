@@ -1,0 +1,50 @@
+{% extends "base.html" %}
+{% block title %}Live Signals{% endblock %}
+{% block content %}
+<h2>Live Signals</h2>
+<table>
+    <thead>
+        <tr>
+            <th>City</th>
+            <th>METAR Temp</th>
+            <th>Bracket</th>
+            <th>Market Price</th>
+            <th>Edge %</th>
+            <th>Flags</th>
+            <th>Action</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for opp in opportunities %}
+        <tr class="
+            {% if opp.edge_risk %}edge-risk
+            {% elif opp.edge_score > 15 %}edge-high
+            {% elif opp.edge_score > 8 %}edge-mid
+            {% else %}edge-low{% endif %}
+        ">
+            <td>{{ opp.city }}</td>
+            <td>{{ "%.0f"|format(opp.metar_temp_f) }}°F / {{ "%.0f"|format(opp.metar_temp_c) }}°C</td>
+            <td>{{ opp.bracket_label }}</td>
+            <td>${{ "%.2f"|format(opp.yes_price) }}</td>
+            <td>{{ "%.1f"|format(opp.edge_score) }}%</td>
+            <td>
+                {% if opp.edge_risk %}⚠ EDGE_RISK
+                {% elif opp.station_conflict %}⚠ CONFLICT
+                {% elif opp.edge_score <= 8 %}LOW
+                {% else %}OK{% endif %}
+            </td>
+            <td>
+                {% if not opp.edge_risk and not opp.station_conflict and opp.edge_score > 8 and opp.status == 'active' %}
+                <form action="/paper-trade/{{ opp.id }}" method="post">
+                    <button type="submit" class="btn-trade">Paper Trade $100</button>
+                </form>
+                {% endif %}
+            </td>
+        </tr>
+        {% endfor %}
+        {% if not opportunities %}
+        <tr><td colspan="7" class="empty">No opportunities found. Run the scanner first.</td></tr>
+        {% endif %}
+    </tbody>
+</table>
+{% endblock %}

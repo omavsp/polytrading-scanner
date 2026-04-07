@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="refresh" content="300">
+    <title>Polytrading — {% block title %}Dashboard{% endblock %}</title>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4"></script>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <header>
+        <div class="header-left">
+            <h1>Polytrading</h1>
+            <span class="status-badge {% if paper_mode %}paper{% else %}live{% endif %}">
+                {{ "PAPER" if paper_mode else "LIVE" }}
+            </span>
+        </div>
+        <nav>
+            <a href="/signals" class="{% if active_tab == 'signals' %}active{% endif %}">Live Signals</a>
+            <a href="/ledger" class="{% if active_tab == 'ledger' %}active{% endif %}">Paper Ledger</a>
+            <a href="/analytics" class="{% if active_tab == 'analytics' %}active{% endif %}">Analytics</a>
+            <a href="/config" class="{% if active_tab == 'config' %}active{% endif %}">City Config</a>
+        </nav>
+        <div class="header-right">
+            {% if last_scan %}
+            <span class="last-scan">Last scan: {{ last_scan }}</span>
+            {% endif %}
+            <form action="/kill-switch" method="post" style="display:inline">
+                <button type="submit" class="kill-switch {% if execution_paused %}paused{% endif %}">
+                    {{ "PAUSED" if execution_paused else "KILL SWITCH" }}
+                </button>
+            </form>
+        </div>
+    </header>
+    <main>
+        {% block content %}{% endblock %}
+    </main>
+</body>
+</html>
